@@ -1,0 +1,125 @@
+name: Coding Agent Issue
+description: Report an issue with an AI coding agent (code generation, completion, refactoring)
+title: "[Coding Agent]: "
+labels: ["ai-coding"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue with an AI coding agent!
+        
+  - type: input
+    id: agent-name
+    attributes:
+      label: AI Agent Name
+      description: Which AI agent are you using?
+      placeholder: e.g., GitHub Copilot, Cursor, Codeium, Amazon CodeWhisperer, etc.
+    validations:
+      required: true
+      
+  - type: input
+    id: agent-version
+    attributes:
+      label: Agent Version
+      description: What version of the AI agent are you using?
+      placeholder: e.g., v1.2.3
+    validations:
+      required: false
+      
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Issue Type
+      description: What type of issue are you experiencing?
+      options:
+        - Code Generation
+        - Code Completion
+        - Code Refactoring
+        - Syntax Error
+        - Logic Error
+        - Performance Issue
+        - Other
+    validations:
+      required: true
+      
+  - type: textarea
+    id: description
+    attributes:
+      label: Issue Description
+      description: Please provide a detailed description of the issue
+      placeholder: Describe what happened and what you expected to happen
+    validations:
+      required: true
+      
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: How can we reproduce this issue?
+      placeholder: |
+        1. Open file...
+        2. Type prompt...
+        3. AI generates...
+        4. See error...
+    validations:
+      required: true
+      
+  - type: textarea
+    id: code-sample
+    attributes:
+      label: Code Sample
+      description: Please provide relevant code samples (input prompt, generated code, expected code)
+      render: markdown
+      placeholder: |
+        **Prompt given to AI:**
+        ```
+        Your prompt here
+        ```
+        
+        **Generated code:**
+        ```language
+        Generated code here
+        ```
+        
+        **Expected code:**
+        ```language
+        Expected code here
+        ```
+    validations:
+      required: false
+      
+  - type: input
+    id: language
+    attributes:
+      label: Programming Language
+      description: What programming language were you working with?
+      placeholder: e.g., Python, JavaScript, TypeScript, Java, etc.
+    validations:
+      required: true
+      
+  - type: input
+    id: ide
+    attributes:
+      label: IDE/Editor
+      description: What IDE or editor were you using?
+      placeholder: e.g., VS Code, IntelliJ IDEA, Vim, etc.
+    validations:
+      required: false
+      
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Add any other context about the problem here
+      placeholder: Screenshots, logs, environment details, etc.
+    validations:
+      required: false
+      
+  - type: checkboxes
+    id: workaround
+    attributes:
+      label: Workaround Available
+      description: Do you have a workaround for this issue?
+      options:
+        - label: Yes, I have found a workaround (please describe in Additional Context)
+        - label: No workaround found yet

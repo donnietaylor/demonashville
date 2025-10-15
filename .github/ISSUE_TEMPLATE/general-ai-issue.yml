@@ -1,0 +1,118 @@
+name: General AI Agent Issue
+description: Report a general issue with an AI agent that doesn't fit other categories
+title: "[General AI]: "
+labels: ["ai-general"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a general AI agent issue!
+        
+  - type: input
+    id: agent-name
+    attributes:
+      label: AI Agent Name
+      description: Which AI agent are you using?
+      placeholder: e.g., GitHub Copilot, ChatGPT, Claude, etc.
+    validations:
+      required: true
+      
+  - type: input
+    id: agent-version
+    attributes:
+      label: Agent Version
+      description: What version of the AI agent are you using?
+      placeholder: e.g., v1.2.3
+    validations:
+      required: false
+      
+  - type: dropdown
+    id: issue-category
+    attributes:
+      label: Issue Category
+      description: What category does this issue fall under?
+      options:
+        - Performance
+        - Integration
+        - Authentication
+        - Rate Limiting
+        - Context Understanding
+        - UI/UX
+        - Configuration
+        - Other
+    validations:
+      required: true
+      
+  - type: textarea
+    id: description
+    attributes:
+      label: Issue Description
+      description: Please provide a detailed description of the issue
+      placeholder: Describe what happened and what you expected to happen
+    validations:
+      required: true
+      
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: How can we reproduce this issue?
+      placeholder: |
+        1. Configure agent with...
+        2. Attempt to...
+        3. Observe...
+        4. See issue...
+    validations:
+      required: true
+      
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment Details
+      description: Please provide relevant environment information
+      placeholder: |
+        - OS: [e.g., Windows 11, macOS 14, Ubuntu 22.04]
+        - IDE/Editor: [e.g., VS Code 1.85]
+        - AI Agent Extension/Plugin: [version]
+        - Other relevant tools: [list]
+    validations:
+      required: false
+      
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Error Messages
+      description: If applicable, provide relevant logs or error messages
+      render: shell
+      placeholder: Paste logs here
+    validations:
+      required: false
+      
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Add any other context about the problem here
+      placeholder: Screenshots, configuration files, network traces, etc.
+    validations:
+      required: false
+      
+  - type: checkboxes
+    id: impact
+    attributes:
+      label: Impact
+      description: How does this issue affect your work?
+      options:
+        - label: Blocks my work completely
+        - label: Significantly impacts productivity
+        - label: Minor inconvenience
+        - label: Feature request/enhancement
+        
+  - type: checkboxes
+    id: workaround
+    attributes:
+      label: Workaround Available
+      description: Do you have a workaround for this issue?
+      options:
+        - label: Yes, I have found a workaround (please describe in Additional Context)
+        - label: No workaround found yet
